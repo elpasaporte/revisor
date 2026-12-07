@@ -1,0 +1,26 @@
+# revisor reads this file from $XDG_CONFIG_HOME/revisor/config.toml, else
+# ~/.config/revisor/config.toml, or from the path given with --config. Every
+# key can also be set as an environment variable: REVISOR_MAX_AGE_DAYS,
+# REVISOR_HIBP__URL (two underscores between nested keys).
+
+# The gopass and git executables.
+gopass = "gopass"
+git = "git"
+
+# The root store's directory, for its git history. Empty asks gopass
+# (`gopass config mounts.path`).
+store = ""
+
+# Flag passwords unchanged for more than this many days.
+max_age_days = 730
+
+# Flag passwords whose zxcvbn score (0 to 4) is below this.
+weak_below = 3
+
+# Skip the Have I Been Pwned lookup.
+offline = false
+
+[hibp]
+url = "https://api.pwnedpasswords.com"
+timeout = "10s"
+concurrency = 4

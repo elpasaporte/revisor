@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: ./cmd/revisor
+    binary: revisor
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - configs/config.example.toml
+
+release:
+  github:
+    owner: elpasaporte
+    name: revisor
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^chore"
+      - "^ci"
+      - "^docs"
+      - "^test"
+
+# A cask, not a formula: goreleaser deprecated `brews` in v2.10, and casks of
+# command-line binaries install on macOS and Linux alike.
+homebrew_casks:
+  - name: revisor
+    repository:
+      owner: elpasaporte
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/elpasaporte/revisor
+    description: Audit a gopass password store for weak, reused, leaked and old passwords
+    license: MIT
+    dependencies:
+      - formula: gopass
+    hooks:
+      post:
+        # The binary is not notarized; let it run without Gatekeeper's prompt.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/revisor"]
+          end
