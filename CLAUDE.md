@@ -10,6 +10,7 @@ Guidance for Claude Code working in this repository.
 
 ```bash
 just ci      # golangci-lint, go test -race, go mod tidy -diff, build, goreleaser check
+just snapshot  # the whole release into dist/, not published (needs syft, or add --skip=sbom)
 just test
 just lint
 ```
@@ -27,7 +28,9 @@ just lint
 - **No test touches a real store or the real API.** Tests use a fake `Runner` or a fake `gopass` script, a temp git repository and `httptest`. Never run `gopass show` on a real store while working here.
 - **golangci-lint runs with `default: all`.** Suppress one line with `//nolint:<linter> // <reason>`; do not grow the disable list.
 - **`configs/config.example.toml` must equal `config.Default()`**; a test checks it.
-- **Releases use `homebrew_casks`**, not the deprecated `brews`.
+- **Releases use `homebrew_casks`**, not the deprecated `brews`. A `v*` tag runs `.github/workflows/release.yaml`: GoReleaser publishes the archives, an SBOM per archive (syft) and `checksums.txt`, commits `Casks/revisor.rb` to `elpasaporte/homebrew-tap` with the secret `HOMEBREW_TAP_GITHUB_TOKEN` (gopass `token/github/elpasaporte-homebrew-tap`), and `actions/attest` signs provenance for everything in `checksums.txt`. The README's "Release" section has the steps.
+- **Keep `.goreleaser.yaml` in step with respaldo's**; the two differ only in names, files and the cask's text. The cask has no `dependencies`: goreleaser prints that list in a layout `brew style` refuses, which would fail the tap's CI, so gopass is named in `caveats`.
+- The release's version comes from Go's own VCS stamping (`versioninfo` reads `debug.BuildInfo`), so a build from a clean tagged checkout prints the tag; there is no `-ldflags -X`.
 
 ## Public-repo hygiene
 

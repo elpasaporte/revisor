@@ -35,6 +35,10 @@ release:
 checksum:
   name_template: checksums.txt
 
+# An SPDX SBOM for each archive, made by syft; it is listed in checksums.txt.
+sboms:
+  - artifacts: archive
+
 changelog:
   use: github
   sort: asc
@@ -49,15 +53,20 @@ changelog:
 # command-line binaries install on macOS and Linux alike.
 homebrew_casks:
   - name: revisor
+    binaries: [revisor]
+    # A pre-release tag (v1.2.0-rc.1) publishes on GitHub but leaves the cask alone.
+    skip_upload: auto
     repository:
       owner: elpasaporte
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    commit_msg_template: "feat(revisor): release {{ .Tag }}"
     homepage: https://github.com/elpasaporte/revisor
     description: Audit a gopass password store for weak, reused, leaked and old passwords
     license: MIT
-    dependencies:
-      - formula: gopass
+    # No `dependencies`: goreleaser prints that list in a shape `brew style`
+    # refuses, and it would fail the tap's CI. Every user of revisor has gopass.
+    caveats: revisor runs the gopass and git on your PATH.
     hooks:
       post:
         # The binary is not notarized; let it run without Gatekeeper's prompt.
