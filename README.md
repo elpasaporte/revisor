@@ -1,5 +1,7 @@
 # revisor
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 *Revisor* is Spanish for "inspector": the person who checks every ticket on the train. This one checks every entry of a [gopass](https://www.gopass.pw/) password store.
 
 ## Introduction
