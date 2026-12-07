@@ -8,7 +8,7 @@
 
 `revisor` is a command-line tool that audits a whole gopass store from your computer. It asks gopass to decrypt each entry, checks it, clears it from memory, and prints a report that names entries and never shows a password.
 
-It is part of [elpasaporte](https://github.com/elpasaporte), a family of tools that bring one gopass store to every device. The Android client [passwords-droid](https://github.com/elpasaporte/passwords-droid) has the same health checks on the phone, and the browser extension [puente](https://github.com/elpasaporte/puente) fills from the same store.
+It is part of [elpasaporte](https://github.com/elpasaporte), a family of tools that bring one gopass store to every device. The Android client [pasaporte-android](https://github.com/elpasaporte/pasaporte-android) has the same health checks on the phone, and the browser extension [puente](https://github.com/elpasaporte/puente) fills from the same store.
 
 ## Checks
 
